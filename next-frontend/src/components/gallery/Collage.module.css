@@ -5,14 +5,6 @@
   margin-block: 2rem;
 }
 
-.collage :global(.photo-card) {
-  height: 100%;
-}
-
-.collage :global(.photo-card > button) {
-  height: 100%;
-}
-
 .single {
   grid-template-columns: 1fr;
 }
@@ -47,7 +39,22 @@
 
 .heroTwo :global(.photo-card:first-child) {
   grid-column: 1 / -1;
-  min-height: 24rem;
+}
+
+@media (min-width: 768px) {
+  .collage:is(.largeLeft, .largeRight) :global(.photo-card) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .collage:is(.largeLeft, .largeRight) :global(.photo-card > button) {
+    flex: 1 1 0;
+  }
+
+  .collage:is(.largeLeft, .largeRight) :global(.photo-card > figcaption) {
+    flex: none;
+  }
 }
 
 .masonry {
@@ -89,10 +96,6 @@
   .masonry {
     display: block;
     columns: 1;
-  }
-
-  .heroTwo :global(.photo-card:first-child) {
-    min-height: 0;
   }
 
   .filmStrip :global(.photo-card) {

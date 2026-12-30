@@ -79,7 +79,7 @@ button:focus-visible {
   text-decoration: underline;
 }
 
-.blog-content figure,
+.blog-content > figure,
 .blog-content > img {
   margin-block: 2rem;
 }
