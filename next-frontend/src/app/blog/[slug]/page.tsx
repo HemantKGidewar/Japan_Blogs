@@ -83,12 +83,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <time dateTime={metadata.publishedDate}>
               {new Date(`${metadata.publishedDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
             </time>
-            {metadata.tags.length > 0 && (
-              <>
-                <span aria-hidden="true">•</span>
-                <span>{metadata.tags.join(", ")}</span>
-              </>
-            )}
           </div>
         </header>
 
@@ -110,6 +104,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <article className={`blog-content ${styles.article}`}>
           <post.Content />
         </article>
+
+        {metadata.tags.length > 0 && (
+          <ul className={styles.tags} aria-label="Story tags">
+            {metadata.tags.map((tag) => (
+              <li className={styles.tag} key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
 
         {(newerPost || olderPost) && (
           <nav className={styles.storyNav} aria-label="More photo stories">

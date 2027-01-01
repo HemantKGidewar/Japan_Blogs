@@ -22,3 +22,5 @@
   .storyNav { grid-template-columns: 1fr; }
   .storyNav a:last-child { text-align: left; }
 }
+.tag { display: inline-block; padding: .2rem .65rem; border-radius: 999px; background: #292625; color: #ded9d5; letter-spacing: .03em; text-transform: none; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; padding: 0; list-style: none; font-size: .875rem; }
